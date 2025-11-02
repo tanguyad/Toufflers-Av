@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toufflers Avenir</title>
+  <style>
+    :root {
+      --red: #d62b2b;
+      --green-cat: #0bd31e;
+      --green-actu: #0cbb1b;
+      --gray: #e6e6e6;
+      --bg: #ffffff;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f5f5f5;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--bg);
+      border: 10px solid var(--red);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    header {
+      background: var(--gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: var(--green-cat); /* ✅ titre vert */
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    main {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .categories, .row, .middle {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ✅ Catégories vertes */
+    a.block {
+      flex: 1 1 30%;
+      background: #fff;
+      border: 3px solid var(--green-cat);
+      border-radius: var(--radius);
+      height: 100px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    a.block:hover {
+      transform: scale(1.03);
+      background: #eaffea;
+      box-shadow: 0 0 10px rgba(11,211,30,0.3);
+    }
+
+    .row a {
+      flex: 1 1 48%;
+      height: 150px;
+    }
+
+    .middle a {
+      flex: 1 1 48%;
+      height: 120px;
+    }
+
+    /* ✅ Bloc actualités spécifique */
+    .actus-block {
+      border: 3px solid var(--green-actu);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--green-actu);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      padding: 14px;
+      border-top: 1px solid #eee;
+    }
+
+    .bottom-line {
+      height: 5px;
+      background: linear-gradient(90deg, #000 30%, transparent 30%);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      a.block {
+        flex: 1 1 100%;
+      }
+      .row a, .middle a {
+        flex: 1 1 100%;
+      }
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Toufflers Avenir</h1>
+      <!-- ✅ Logo intégré -->
+      <img src="logo.png" alt="Logo Toufflers Avenir" class="logo">
+    </header>
+
+    <main>
+      <!-- 3 catégories -->
+      <div class="categories">
+        <a href="categorie1.html" class="block"></a>
+        <a href="categorie2.html" class="block"></a>
+        <a href="categorie3.html" class="block"></a>
+      </div>
+
+      <!-- Présentation + croix -->
+      <div class="row">
+        <a href="presentation.html" class="block"></a>
+        <a href="bulletin.html" class="block"></a>
+      </div>
+
+      <!-- Contact + Actualités -->
+      <div class="middle">
+        <a href="contact.html" class="block"></a>
+        <a href="actualites.html" class="block actus-block">Actualités</a>
+      </div>
+
+      <div class="bottom-line"></div>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Toufflers Avenir — Mentions légales obligatoires
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
